@@ -34,8 +34,8 @@ int main(int argc, char **argv)
     }
     set_info(argv, argc, &all_data);
     set_line_perm(&all_data);
-    my_putstr(all_data.line.line_separated[1]);
-    //demande mdp
+    ask_pass(&all_data);
+    my_putstr("execute");
     //execute
     free_use(&all_data);
     return 0;

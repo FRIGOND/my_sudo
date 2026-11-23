@@ -55,7 +55,6 @@ int find_info(char *path, char *user, data_t *all_data);
 
 //password
 void ask_pass(data_t *all_data);
-int check_password(const char *password_hash);
 
 //execute
 

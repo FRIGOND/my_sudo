@@ -5,11 +5,16 @@
 ** check_pass
 */
 
-#include "my.h"
+#include "../my.h"
 
-int check_password(const char *password_hash)
+static int check_password(char *password_send, data_t *all_data)
 {
-    
+    char *mdp_tester = crypt(password_send, all_data->line.line_separated[1]);
+
+    if (my_strcmp(mdp_tester, all_data->line.line_separated[1]) == 0)
+        return 1;
+    else
+        return 0;
 }
 
 void ask_pass(data_t *all_data)
@@ -17,8 +22,16 @@ void ask_pass(data_t *all_data)
     char buffer[1024];
     int len;
 
-    my_putstr("[my_sudo] password for ");
-    my_putstr(all_data->user.name);
-    my_putstr(": ");
-    len = read(0, buffer, 1024);
+    for (int i = 0; i < 2; i++){
+        my_putstr("[my_sudo] password for ");
+        my_putstr(all_data->user.name);
+        my_putstr(": ");
+        len = read(0, buffer, 1024);
+        buffer[len - 1] = '\0';
+        if (check_password(buffer, all_data) == 1)
+            return;
+        else
+            my_putstr("Bad Password\n");
+    }
+    exit(0);
 }
