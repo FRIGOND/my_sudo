@@ -13,11 +13,7 @@
     #include <stdlib.h>
 
 typedef struct user_t {
-    int nom;
-    int uid;
-    int gid;
-    int home;
-    int shell;
+    char *name;
 } user_t;
 
 typedef enum who_t {
@@ -28,7 +24,9 @@ typedef enum who_t {
 
 typedef struct data_t {
     who_t who;
+    char *who_name;
     char *command;
+    user_t user;
 } data_t;
 
 
@@ -36,14 +34,22 @@ typedef struct data_t {
 void my_putstr(char const *str);
 void my_putchar(char c);
 int my_strcmp(char const *s1, char const *s2);
+int my_strlen(char const *str);
+char *my_str_add_malloc_basereturn(char *str_base, char *str_to_add);
 
 //starter
 int verif_start(char **argv, int argc);
 void set_info(char **argv, int argc, data_t *all_data);
 
+//recup_data
 char **split(char *ch, char separator);
 void free_ch_split(char **ch);
 int find_line(char *path);
+
+//password
+void ask_pass(data_t *all_data);
 int check_password(const char *password_hash);
+
+//execute
 
 #endif

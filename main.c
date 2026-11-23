@@ -7,24 +7,17 @@
 
 #include "my.h"
 
-void my_exec(char *arg0, char *arg1)
-{
-    char **argv = {arg0, arg1, NULL};
-    my_putstr("Executing: ");
-    my_putstr(arg0);
-    my_putstr("Executing: ");
-    my_putstr(arg1);
-    //appeler exec
-}
-
-int main(char **argv, int argc)
+int main(int argc, char **argv)
 {
     data_t all_data = {0};
 
     if (verif_start(argv, argc) == 84){
-        write(2, "Bad syntax, use -h for know how work the command.\n", 12);
+        write(2, "Bad syntax, use -h for know how work the command.\n", 50);
         return 84;
     }
-    set_info(argc, argc, &all_data);
+    set_info(argv, argc, &all_data);
+    //recup info
+    //demande mdp
+    //execute
     return 0;
 }
