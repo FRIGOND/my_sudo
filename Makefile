@@ -10,6 +10,7 @@ NAME = my_sudo
 SRC = main.c	\
 	  usable_function/starter.c		\
 	  usable_function/parsing.c		\
+	  usable_function/find_line.c	\
 	  usable_function/basic/str.c	\
 	  usable_function/basic/display.c
 
@@ -32,4 +33,8 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+suid: $(NAME)
+	sudo chown root:root $(NAME)
+	sudo chmod u+s $(NAME)
+
+.PHONY: all clean fclean re suid

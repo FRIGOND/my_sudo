@@ -7,15 +7,7 @@
 
 #include "../my.h"
 
-int check_line(char *line)
-{
-    if (line == "cc")
-        return 1;
-    else
-        return 0;
-}
-
-int find_line(char *path)
+int find_info(char *path, char *user, data_t *all_data)
 {
     FILE *file_data = fopen(path, "r");
     char *line = NULL;
@@ -24,8 +16,9 @@ int find_line(char *path)
     if (file_data == NULL)
         return 84;
     while (getline(&line, &len, file_data) != -1) {
-        if (check_line(line)){
-            //ce qu'on veux faire de la ligne
+        if (my_strncmp(line, user, my_strlen(user)) == 0){
+            all_data->line.line = 
+                my_str_add_malloc_basereturn(all_data->line.line, line);
             break;
         }
     }

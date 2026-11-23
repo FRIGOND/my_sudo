@@ -38,6 +38,25 @@ int my_strcmp(char const *s1, char const *s2)
     }
 }
 
+int my_strncmp(char const *s1, char const *s2, int n)
+{
+    int i = 0;
+    int checker = 0;
+
+    while ((checker == 0) && (i < n) && (s1[i] != '\0' || s2[i] != '\0')){
+        if (s1[i] != s2[i]){
+            checker = 1;
+            break;
+        }
+        i++;
+    }
+    if (checker == 0){
+        return 0;
+    } else {
+        return (s1[i] - s2[i]);
+    }
+}
+
 static char *str_add_null(int len_add, char *str_to_add)
 {
     char *final = malloc(sizeof(char) * (len_add + 1));

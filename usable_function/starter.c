@@ -31,15 +31,16 @@ int verif_start(char **argv, int argc)
 void set_info(char **argv, int argc, data_t *all_data)
 {
     if (argc == 2){
-        all_data->command = argv[1];
+        all_data->command =
+            my_str_add_malloc_basereturn(all_data->command, argv[1]);
         return;
     }
     if (argv[1][0] == '-'){
-        if (argv[1][0] == 'u'){
+        if (argv[1][1] == 'u'){
             all_data->who = USER;
             all_data->who_name = argv[2];
         }
-        if (argv[1][0] == 'g'){
+        if (argv[1][1] == 'g'){
             all_data->who = GROUP;
             all_data->who_name = argv[2];
         }
