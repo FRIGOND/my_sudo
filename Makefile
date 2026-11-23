@@ -8,7 +8,10 @@
 NAME = my_sudo
 
 SRC = main.c	\
-	  usable_function/parsing.c
+	  usable_function/starter.c		\
+	  usable_function/parsing.c		\
+	  usable_function/basic/str.c	\
+	  usable_function/basic/display.c
 
 OBJ = $(SRC:.c=.o)
 

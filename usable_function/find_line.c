@@ -7,6 +7,14 @@
 
 #include "../my.h"
 
+int check_line(char *line)
+{
+    if (line == "cc")
+        return 1;
+    else
+        return 0;
+}
+
 int find_line(char *path)
 {
     FILE *file_data = fopen(path, "r");
@@ -24,12 +32,4 @@ int find_line(char *path)
     free(line);
     fclose(file_data);
     return 0;
-}
-
-int check_line(char *line)
-{
-    if (line == "cc")
-        return 1;
-    else
-        return 0;
 }

@@ -17,7 +17,14 @@ void my_exec(char *arg0, char *arg1)
     //appeler exec
 }
 
-int main(void)
+int main(char **argv, int argc)
 {
+    data_t all_data = {0};
+
+    if (verif_start(argv, argc) == 84){
+        write(2, "Bad syntax, use -h for know how work the command.\n", 12);
+        return 84;
+    }
+    set_info(argc, argc, &all_data);
     return 0;
 }
