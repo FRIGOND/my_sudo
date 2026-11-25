@@ -43,6 +43,9 @@ char *my_str_add_malloc_basereturn(char *str_base, char *str_to_add);
 int my_strncmp(char const *s1, char const *s2, int n);
 char *my_nbr_to_str(int nb);
 
+//free
+void free_use(data_t *all_data);
+
 //starter
 int set_info(char **argv, int argc, data_t *all_data);
 

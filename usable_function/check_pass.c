@@ -29,7 +29,7 @@ void ask_pass(data_t *all_data)
         my_putstr(all_data->user.name);
         my_putstr(": ");
         len = read(0, buffer, 1024);
-        if (len == 0){
+        if (len <= 0){
             my_putstr("Sorry, try again.\n");
             continue;
         }
@@ -39,5 +39,6 @@ void ask_pass(data_t *all_data)
         else
             my_putstr("Sorry, try again.\n");
     }
+    free_use(all_data);
     exit(84);
 }

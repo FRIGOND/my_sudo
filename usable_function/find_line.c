@@ -7,9 +7,11 @@
 
 #include "../my.h"
 
-static int check_line(char *line, char *data_search, int where_data, char **data_stock)
+static int check_line(char *line, char *data_search,
+    int where_data, char **data_stock)
 {
     char **line_separated = split(line, ':');
+
     if (my_strcmp(line_separated[where_data], data_search) == 0){
         (*data_stock) = my_str_add_malloc_basereturn((*data_stock), line);
         free_ch_split(line_separated);

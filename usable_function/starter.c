@@ -14,7 +14,8 @@ static void print_help(void)
     exit(0);
 }
 
-static int set_info_tag_command_set(int* i, char **argv, int argc, data_t *all_data)
+static int set_info_tag_command_set(int *i, char **argv,
+    int argc, data_t *all_data)
 {
     if (argv[*i][0] == '-'){
         if (argv[*i][1] == 'u' && argv[*i][2] == '\0' && ((*i + 2) < argc)){
@@ -42,6 +43,7 @@ static void set_line_user(data_t *all_data)
     find_info("/etc/passwd", all_data->user.uid_str, 2, &all_data->user.line);
     if (all_data->user.line == NULL){
         write(2, "User not find in passwd\n", 24);
+        free_use(all_data);
         exit(84);
     }
     all_data->user.line_separated = split(all_data->user.line, ':');

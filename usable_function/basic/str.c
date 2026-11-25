@@ -120,4 +120,3 @@ char *my_nbr_to_str(int nb)
     }
     return nb_str;
 }
-

@@ -7,13 +7,18 @@
 
 #include "my.h"
 
-static void free_use(data_t *all_data)
+void free_use(data_t *all_data)
 {
-    free(all_data->line.line);
-    free(all_data->command);
-    free_ch_split(all_data->line.line_separated);
-    free_ch_split(all_data->user.line_separated);
-    free(all_data->user.uid_str);
+    if (all_data->line.line != NULL)
+        free(all_data->line.line);
+    if (all_data->command != NULL)
+        free(all_data->command);
+    if (all_data->line.line_separated != NULL)
+        free_ch_split(all_data->line.line_separated);
+    if (all_data->user.line_separated != NULL)
+        free_ch_split(all_data->user.line_separated);
+    if (all_data->user.uid_str != NULL)
+        free(all_data->user.uid_str);
 }
 
 void set_line_perm(data_t *all_data)
@@ -21,6 +26,7 @@ void set_line_perm(data_t *all_data)
     find_info("/etc/shadow", all_data->user.name, 0, &all_data->line.line);
     if (all_data->line.line == NULL){
         write(2, "User not find in shadow\n", 24);
+        free_use(all_data);
         exit(84);
     }
     all_data->line.line_separated = split(all_data->line.line, ':');
