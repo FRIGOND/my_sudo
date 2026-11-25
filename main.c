@@ -21,6 +21,10 @@ void free_use(data_t *all_data)
         free_ch_split(all_data->user_passwd.line_separated);
     if (all_data->user_passwd.uid_str != NULL)
         free(all_data->user_passwd.uid_str);
+    if (all_data->new_user_passwd.line != NULL)
+        free(all_data->new_user_passwd.line);
+    if (all_data->new_user_passwd.line_separated != NULL)
+        free_ch_split(all_data->new_user_passwd.line_separated);
 }
 
 int main(int argc, char **argv)
