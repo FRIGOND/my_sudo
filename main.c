@@ -15,6 +15,8 @@ void free_use(data_t *all_data)
         free(all_data->command);
     if (all_data->line.line_separated != NULL)
         free_ch_split(all_data->line.line_separated);
+    if (all_data->user.line != NULL)
+        free(all_data->user.line);
     if (all_data->user.line_separated != NULL)
         free_ch_split(all_data->user.line_separated);
     if (all_data->user.uid_str != NULL)
