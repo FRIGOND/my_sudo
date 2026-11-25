@@ -14,6 +14,7 @@
 
 typedef struct user_t {
     uid_t uid;
+    gid_t guid;
     char *uid_str;
     char *line;
     char **line_separated;
@@ -29,8 +30,9 @@ typedef struct data_t {
     char *who_name;
     char *who_group;
     char *command;
-    user_t user;
-    shadow_line_t line;
+    user_t user_passwd;
+    user_t new_user_passwd;
+    shadow_line_t shadow;
 } data_t;
 
 
@@ -48,6 +50,7 @@ void free_use(data_t *all_data);
 
 //starter
 int set_info(char **argv, int argc, data_t *all_data);
+void set_line_perm(data_t *all_data);
 
 //recup_data
 char **split(char *ch, char separator);
@@ -56,6 +59,9 @@ int find_info(char *path, char *data_search, int where_data, char **data_stock);
 
 //password
 void ask_pass(data_t *all_data);
+
+//auth
+void auth(data_t *all_data);
 
 //execute
 

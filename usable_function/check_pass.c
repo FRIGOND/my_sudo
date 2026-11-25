@@ -9,11 +9,11 @@
 
 static int check_password(char *password_send, data_t *all_data)
 {
-    char *mdp_tester = crypt(password_send, all_data->line.line_separated[1]);
+    char *mdp_tester = crypt(password_send, all_data->shadow.line_separated[1]);
 
     if (mdp_tester == NULL)
         return 0;
-    if (my_strcmp(mdp_tester, all_data->line.line_separated[1]) == 0)
+    if (my_strcmp(mdp_tester, all_data->shadow.line_separated[1]) == 0)
         return 1;
     else
         return 0;
@@ -26,7 +26,7 @@ void ask_pass(data_t *all_data)
 
     for (int i = 0; i < 3; i++){
         my_putstr("[my_sudo] password for ");
-        my_putstr(all_data->user.name);
+        my_putstr(all_data->user_passwd.name);
         my_putstr(": ");
         len = read(0, buffer, 1024);
         if (len <= 0){

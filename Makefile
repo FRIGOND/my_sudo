@@ -12,6 +12,7 @@ SRC = main.c	\
 	  usable_function/parsing.c		\
 	  usable_function/find_line.c	\
 	  usable_function/check_pass.c	\
+	  usable_function/auth.c	\
 	  usable_function/basic/str.c	\
 	  usable_function/basic/display.c
 

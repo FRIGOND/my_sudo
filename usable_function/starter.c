@@ -19,7 +19,7 @@ static int set_info_tag_command_set(int *i, char **argv,
 {
     if (argv[*i][0] == '-'){
         if (argv[*i][1] == 'u' && argv[*i][2] == '\0' && ((*i + 2) < argc)){
-            all_data->who_name = argv[*i + 1];
+            all_data->new_user_passwd.name = argv[*i + 1];
             (*i)++;
             return 0;
         }
@@ -39,21 +39,23 @@ static int set_info_tag_command_set(int *i, char **argv,
 
 static void set_line_user(data_t *all_data)
 {
-    all_data->user.uid_str = my_nbr_to_str(all_data->user.uid);
-    find_info("/etc/passwd", all_data->user.uid_str, 2, &all_data->user.line);
-    if (all_data->user.line == NULL){
+    all_data->user_passwd.uid_str = my_nbr_to_str(all_data->user_passwd.uid);
+    find_info("/etc/passwd", all_data->user_passwd.uid_str, 2,
+        &all_data->user_passwd.line);
+    if (all_data->user_passwd.line == NULL){
         write(2, "User not find in passwd\n", 24);
         free_use(all_data);
         exit(84);
     }
-    all_data->user.line_separated = split(all_data->user.line, ':');
+    all_data->user_passwd.line_separated =
+        split(all_data->user_passwd.line, ':');
 }
 
 static void set_info_user(data_t *all_data)
 {
-    all_data->user.uid = getuid();
+    all_data->user_passwd.uid = getuid();
     set_line_user(all_data);
-    all_data->user.name = all_data->user.line_separated[0];
+    all_data->user_passwd.name = all_data->user_passwd.line_separated[0];
 }
 
 int set_info(char **argv, int argc, data_t *all_data)
@@ -66,4 +68,16 @@ int set_info(char **argv, int argc, data_t *all_data)
     }
     set_info_user(all_data);
     return 0;
+}
+
+void set_line_perm(data_t *all_data)
+{
+    find_info("/etc/shadow", all_data->user_passwd.name, 0,
+        &all_data->shadow.line);
+    if (all_data->shadow.line == NULL){
+        write(2, "User not find in shadow\n", 24);
+        free_use(all_data);
+        exit(84);
+    }
+    all_data->shadow.line_separated = split(all_data->shadow.line, ':');
 }
