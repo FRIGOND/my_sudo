@@ -18,8 +18,7 @@ typedef struct user_t {
 
 typedef enum who_t {
     SUDO,
-    USER,
-    GROUP
+    USER
 } who_t;
 
 typedef struct shadow_line_t {
@@ -30,6 +29,7 @@ typedef struct shadow_line_t {
 typedef struct data_t {
     who_t who;
     char *who_name;
+    char *who_group;
     char *command;
     user_t user;
     shadow_line_t line;
@@ -45,8 +45,7 @@ char *my_str_add_malloc_basereturn(char *str_base, char *str_to_add);
 int my_strncmp(char const *s1, char const *s2, int n);
 
 //starter
-int verif_start(char **argv, int argc);
-void set_info(char **argv, int argc, data_t *all_data);
+int set_info(char **argv, int argc, data_t *all_data);
 
 //recup_data
 char **split(char *ch, char separator);

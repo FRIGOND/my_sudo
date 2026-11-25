@@ -17,7 +17,7 @@ int find_info(char *path, char *user, data_t *all_data)
         return 84;
     while (getline(&line, &len, file_data) != -1) {
         if (my_strncmp(line, user, my_strlen(user)) == 0){
-            all_data->line.line = 
+            all_data->line.line =
                 my_str_add_malloc_basereturn(all_data->line.line, line);
             break;
         }

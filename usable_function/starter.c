@@ -14,39 +14,35 @@ static void print_help(void)
     exit(0);
 }
 
-int verif_start(char **argv, int argc)
+static int set_info_tag_command_set(int* i, char **argv, int argc, data_t *all_data)
 {
-    if (argc == 1)
+    if (argv[*i][0] == '-'){
+        if (argv[*i][1] == 'u' && argv[*i][2] == '\0' && ((*i + 2) < argc)){
+            all_data->who_name = argv[*i + 1];
+            (*i)++;
+            return 0;
+        }
+        if (argv[*i][1] == 'g' && argv[*i][2] == '\0' && ((*i + 2) < argc)){
+            all_data->who_group = argv[*i + 1];
+            (*i)++;
+            return 0;
+        }
         return 84;
-    if (my_strcmp(argv[1], "-h") == 0)
-        print_help();
-    if ((my_strcmp(argv[1], "-u") == 0 ||
-            my_strcmp(argv[1], "-g") == 0) && argc >= 4)
-        return 0;
-    if (argv[1][0] == '-')
-        return 84;
+    }
+    for (; *i < argc; (*i)++){
+        all_data->command =
+            my_str_add_malloc_basereturn(all_data->command, argv[*i]);
+    }
     return 0;
 }
 
-void set_info(char **argv, int argc, data_t *all_data)
+int set_info(char **argv, int argc, data_t *all_data)
 {
-    if (argc == 2){
-        all_data->command =
-            my_str_add_malloc_basereturn(all_data->command, argv[1]);
-        return;
+    if (argc == 2 && (my_strcmp(argv[1], "-h") == 0))
+        print_help();
+    for (int i = 1; i < argc; i++){
+        if (set_info_tag_command_set(&i, argv, argc, all_data) == 84)
+            return 84;
     }
-    if (argv[1][0] == '-'){
-        if (argv[1][1] == 'u'){
-            all_data->who = USER;
-            all_data->who_name = argv[2];
-        }
-        if (argv[1][1] == 'g'){
-            all_data->who = GROUP;
-            all_data->who_name = argv[2];
-        }
-    }
-    for (int i = 3; argv[i] != NULL; i++){
-        all_data->command =
-            my_str_add_malloc_basereturn(all_data->command, argv[i]);
-    }
+    return 0;
 }

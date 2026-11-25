@@ -16,9 +16,9 @@ static void free_use(data_t *all_data)
 
 void set_line_perm(data_t *all_data)
 {
-    find_info("/etc/shadow", "tristan", all_data); // plus tard vraie user saisi
+    find_info("/etc/shadow", all_data->user.name, all_data);
     if (all_data->line.line == NULL){
-        write(2, "User not find\n", 8);
+        write(2, "User not find\n", 14);
         exit(84);
     }
     all_data->line.line_separated = split(all_data->line.line, ':');
@@ -28,11 +28,10 @@ int main(int argc, char **argv)
 {
     data_t all_data = {0};
 
-    if (verif_start(argv, argc) == 84){
+    if ((argc == 1) || (set_info(argv, argc, &all_data) == 84)){
         write(2, "Bad syntax, use -h for know how work the command.\n", 50);
         return 84;
     }
-    set_info(argv, argc, &all_data);
     set_line_perm(&all_data);
     ask_pass(&all_data);
     my_putstr("execute");
