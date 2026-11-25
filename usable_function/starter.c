@@ -36,6 +36,24 @@ static int set_info_tag_command_set(int* i, char **argv, int argc, data_t *all_d
     return 0;
 }
 
+static void set_line_user(data_t *all_data)
+{
+    all_data->user.uid_str = my_nbr_to_str(all_data->user.uid);
+    find_info("/etc/passwd", all_data->user.uid_str, 2, &all_data->user.line);
+    if (all_data->user.line == NULL){
+        write(2, "User not find in passwd\n", 24);
+        exit(84);
+    }
+    all_data->user.line_separated = split(all_data->user.line, ':');
+}
+
+static void set_info_user(data_t *all_data)
+{
+    all_data->user.uid = getuid();
+    set_line_user(all_data);
+    all_data->user.name = all_data->user.line_separated[0];
+}
+
 int set_info(char **argv, int argc, data_t *all_data)
 {
     if (argc == 2 && (my_strcmp(argv[1], "-h") == 0))
@@ -44,5 +62,6 @@ int set_info(char **argv, int argc, data_t *all_data)
         if (set_info_tag_command_set(&i, argv, argc, all_data) == 84)
             return 84;
     }
+    set_info_user(all_data);
     return 0;
 }

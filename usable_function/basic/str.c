@@ -91,3 +91,33 @@ char *my_str_add_malloc_basereturn(char *str_base, char *str_to_add)
     free(str_base);
     return final;
 }
+
+static int cmt_char_nb(int nb)
+{
+    int i = 1;
+
+    while (nb >= 10 || nb <= -10){
+        i++;
+        nb /= 10;
+    }
+    return i;
+}
+
+char *my_nbr_to_str(int nb)
+{
+    int nb_carac = cmt_char_nb(nb);
+    char *nb_str = malloc(sizeof(char) * (nb_carac + 1));
+
+    nb_str[nb_carac] = '\0';
+    if (nb == 0){
+        nb_str[0] = '0';
+        return nb_str;
+    }
+    while (nb > 0){
+        nb_carac--;
+        nb_str[nb_carac] = (nb % 10) + '0';
+        nb /= 10;
+    }
+    return nb_str;
+}
+
