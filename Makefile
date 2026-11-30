@@ -14,6 +14,7 @@ SRC = main.c	\
 	  usable_function/check_pass.c	\
 	  usable_function/auth.c	\
 	  usable_function/execute.c	\
+	  usable_function/have_perm.c	\
 	  usable_function/basic/str.c	\
 	  usable_function/basic/str2.c	\
 	  usable_function/basic/display.c

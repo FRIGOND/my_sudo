@@ -66,6 +66,9 @@ int find_group(char *path, char *data_search,
 //password
 void ask_pass(data_t *all_data);
 
+//check_perm user
+int have_perm(data_t *all_data);
+
 //auth
 void auth(data_t *all_data);
 

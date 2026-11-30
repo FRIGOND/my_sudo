@@ -12,7 +12,7 @@ static int cmt_separator(char *ch, char separator)
     int compteur = 0;
 
     for (int i = 0; ch[i] != '\0'; i++){
-        if (ch[i] == separator)
+        if ((ch[i] == separator) || (ch[i] == '\t'))
             compteur++;
     }
     return compteur;
@@ -24,7 +24,7 @@ static void final_ch_alloc(char **alloc, char *ch, char separator)
     int nbcarac = 0;
 
     for (int i = 0; ch[i] != '\0'; i++){
-        if (ch[i] == separator){
+        if ((ch[i] == separator) || (ch[i] == '\t')){
             alloc[i_final] = malloc(sizeof(char) * (nbcarac + 1));
             i_final++;
             nbcarac = 0;
@@ -44,7 +44,7 @@ char **split(char *ch, char separator)
 
     final_ch_alloc(final_ch, ch, separator);
     for (int i = 0; ch[i] != '\0'; i++){
-        if (ch[i] == separator){
+        if ((ch[i] == separator) || (ch[i] == '\t')){
             final_ch[i_final][i_in_final] = '\0';
             i_final++;
             i_in_final = 0;

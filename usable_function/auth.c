@@ -31,6 +31,10 @@ static void group_set(data_t *all_data)
 
 void auth(data_t *all_data)
 {
+    if (have_perm(all_data) != 1){
+        my_putstr("ta pas la perm connarddd");
+        exit(84);
+    }
     user_set(all_data);
     //if (all_data->who_group != NULL)
         //group_set(all_data);
