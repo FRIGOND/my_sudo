@@ -14,6 +14,19 @@ static void print_help(void)
     exit(0);
 }
 
+static void create_command(int *i, char **argv,
+    int argc, data_t *all_data)
+{
+    int i_command = 0;
+
+    all_data->command = malloc(sizeof(char*) * ((argc - (*i)) + 1));
+    all_data->command[argc - (*i)] = NULL;
+    for (; *i < argc; (*i)++){
+        all_data->command[i_command] = argv[*i];
+        i_command++;
+    }
+}
+
 static int set_info_tag_command_set(int *i, char **argv,
     int argc, data_t *all_data)
 {
@@ -30,10 +43,7 @@ static int set_info_tag_command_set(int *i, char **argv,
         }
         return 84;
     }
-    for (; *i < argc; (*i)++){
-        all_data->command =
-            my_str_add_malloc_basereturn(all_data->command, argv[*i]);
-    }
+    create_command(i, argv, argc, all_data);
     return 0;
 }
 

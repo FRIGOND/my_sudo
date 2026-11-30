@@ -29,7 +29,7 @@ typedef struct shadow_line_t {
 typedef struct data_t {
     char *who_name;
     char *who_group;
-    char *command;
+    char **command;
     user_t user_passwd;
     user_t new_user_passwd;
     shadow_line_t shadow;
