@@ -17,3 +17,29 @@ int my_getnbr(char *nb_str)
     }
     return nb;
 }
+
+int tab_len(char **tab)
+{
+    int nb = 0;
+
+    if (tab == NULL)
+        return 0;
+    while (tab[nb] != NULL){
+        nb++;
+    }
+    return (nb + 1);
+}
+
+char *my_strdup(char const *src)
+{
+    int longueur_src = my_strlen(src) + 1;
+    char *copy = malloc(longueur_src * sizeof(char));
+    int i = 0;
+
+    while (src[i] != '\0'){
+        copy[i] = src[i];
+        i++;
+    }
+    copy[i] = '\0';
+    return copy;
+}

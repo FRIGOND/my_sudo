@@ -25,6 +25,8 @@ void free_use(data_t *all_data)
         free(all_data->new_user_passwd.line);
     if (all_data->new_user_passwd.line_separated != NULL)
         free_ch_split(all_data->new_user_passwd.line_separated);
+    if (all_data->user_passwd.list_group != NULL)
+        free_ch_split(all_data->user_passwd.list_group);
 }
 
 int main(int argc, char **argv)
@@ -37,6 +39,7 @@ int main(int argc, char **argv)
         return 84;
     }
     set_line_perm(&all_data);
+    my_putstr(all_data.user_passwd.list_group[0]);
     ask_pass(&all_data);
     auth(&all_data);
     execute(&all_data);

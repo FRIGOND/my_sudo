@@ -19,6 +19,7 @@ typedef struct user_t {
     char *line;
     char **line_separated;
     char *name;
+    char **list_group;
 } user_t;
 
 typedef struct shadow_line_t {
@@ -45,6 +46,8 @@ char *my_str_add_malloc_basereturn(char *str_base, char *str_to_add);
 int my_strncmp(char const *s1, char const *s2, int n);
 char *my_nbr_to_str(int nb);
 int my_getnbr(char *nb_str);
+int tab_len(char **tab);
+char *my_strdup(char const *src);
 
 //free
 void free_use(data_t *all_data);
@@ -57,6 +60,8 @@ void set_line_perm(data_t *all_data);
 char **split(char *ch, char separator);
 void free_ch_split(char **ch);
 int find_info(char *path, char *data_search, int where_data, char **data_stock);
+int find_group(char *path, char *data_search,
+    int where_data, char ***data_stock);
 
 //password
 void ask_pass(data_t *all_data);
