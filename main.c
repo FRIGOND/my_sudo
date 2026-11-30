@@ -39,7 +39,6 @@ int main(int argc, char **argv)
         return 84;
     }
     set_line_perm(&all_data);
-    my_putstr(all_data.user_passwd.list_group[0]);
     ask_pass(&all_data);
     auth(&all_data);
     execute(&all_data);
