@@ -34,6 +34,8 @@ void auth(data_t *all_data)
     user_set(all_data);
     //if (all_data->who_group != NULL)
         //group_set(all_data);
-    setgid(all_data->new_user_passwd.guid);
-    setuid(all_data->new_user_passwd.uid);
+    if (setgid(all_data->new_user_passwd.guid) == -1)
+        exit(84);
+    if (setuid(all_data->new_user_passwd.uid) == -1)
+        exit(84);
 }

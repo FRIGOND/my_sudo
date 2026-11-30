@@ -65,5 +65,6 @@ void ask_pass(data_t *all_data);
 void auth(data_t *all_data);
 
 //execute
+void execute(data_t *all_data);
 
 #endif

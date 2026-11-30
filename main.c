@@ -39,8 +39,7 @@ int main(int argc, char **argv)
     set_line_perm(&all_data);
     ask_pass(&all_data);
     auth(&all_data);
-    my_putstr("execute");
-    //execute
+    execute(&all_data);
     free_use(&all_data);
     return 0;
 }
