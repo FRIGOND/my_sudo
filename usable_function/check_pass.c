@@ -28,15 +28,20 @@ static void checker_bad_pass_attemp(int i)
     }
 }
 
+static void print_ask_pass(data_t *all_data)
+{
+    my_putstr("[my_sudo] password for ");
+    my_putstr(all_data->user_passwd.name);
+    my_putstr(": ");
+}
+
 void ask_pass(data_t *all_data)
 {
     char buffer[1024];
     int len;
 
     for (int i = 0; i < 3; i++){
-        my_putstr("[my_sudo] password for ");
-        my_putstr(all_data->user_passwd.name);
-        my_putstr(": ");
+        print_ask_pass(all_data);
         len = read(0, buffer, 1024);
         if (len <= 0){
             my_putstr("Sorry, try again.\n");

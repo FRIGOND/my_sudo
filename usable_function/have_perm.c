@@ -7,17 +7,25 @@
 
 #include "../my.h"
 
+static int checker_group(char **line_parsed, data_t *all_data)
+{
+    for (int i = 0; all_data->user_passwd.list_group[i] != NULL; i++){
+        if (my_strcmp((line_parsed[0] + 1),
+                all_data->user_passwd.list_group[i]) == 0){
+            free_ch_split(line_parsed);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int checker(char *line, data_t *all_data)
 {
     char **line_parsed = split(line, ' ');
 
     if (line_parsed[0][0] == '%'){
-        for (int i = 0; all_data->user_passwd.list_group[i] != NULL; i++){
-            if (my_strcmp((line_parsed[0] + 1), all_data->user_passwd.list_group[i]) == 0){
-                free_ch_split(line_parsed);
-                return 1;
-            }
-        }
+        if (checker_group(line_parsed, all_data) == 1)
+            return 1;
     } else {
         if (my_strcmp(line_parsed[0], all_data->user_passwd.name) == 0){
             free_ch_split(line_parsed);
