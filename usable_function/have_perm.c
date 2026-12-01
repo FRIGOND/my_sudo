@@ -7,7 +7,7 @@
 
 #include "../my.h"
 
-static int checker_group(char **line_parsed, data_t *all_data)
+static int checker_group_name(char **line_parsed, data_t *all_data)
 {
     for (int i = 0; all_data->user_passwd.list_group[i] != NULL; i++){
         if (my_strcmp((line_parsed[0] + 1),
@@ -19,18 +19,46 @@ static int checker_group(char **line_parsed, data_t *all_data)
     return 0;
 }
 
+static int checker_group_id(char **line_parsed, data_t *all_data)
+{
+    for (int i = 0; all_data->user_passwd.list_gid[i] != NULL; i++){
+        if (my_strcmp((line_parsed[0] + 2),
+                all_data->user_passwd.list_gid[i]) == 0){
+            free_ch_split(line_parsed);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int checker_group(char **line_parsed, data_t *all_data)
+{
+    if (line_parsed[0][0] == '%' && line_parsed[0][1] != '#'){
+        if (checker_group_name(line_parsed, all_data) == 1)
+            return 1;
+    }
+    if (line_parsed[0][0] == '%' && line_parsed[0][1] == '#'){
+        if (checker_group_id(line_parsed, all_data) == 1)
+            return 1;
+    }
+    return 0;
+}
+
 int checker(char *line, data_t *all_data)
 {
     char **line_parsed = split(line, ' ');
 
-    if (line_parsed[0][0] == '%'){
-        if (checker_group(line_parsed, all_data) == 1)
-            return 1;
-    } else {
-        if (my_strcmp(line_parsed[0], all_data->user_passwd.name) == 0){
+    if (checker_group(line_parsed, all_data) == 1)
+        return 1;
+    if (line_parsed[0][0] == '#'){
+        if (my_strcmp(line_parsed[0] + 1, all_data->user_passwd.uid_str) == 0){
             free_ch_split(line_parsed);
             return 1;
         }
+    }
+    if (my_strcmp(line_parsed[0], all_data->user_passwd.name) == 0){
+        free_ch_split(line_parsed);
+        return 1;
     }
     free_ch_split(line_parsed);
     return 0;
