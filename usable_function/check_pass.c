@@ -44,7 +44,7 @@ void ask_pass(data_t *all_data)
         print_ask_pass(all_data);
         len = read(0, buffer, 1024);
         if (len <= 0){
-            my_putstr("Sorry, try again.\n");
+            checker_bad_pass_attemp(i);
             continue;
         }
         buffer[len - 1] = '\0';

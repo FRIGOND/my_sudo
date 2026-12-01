@@ -26,7 +26,19 @@ static void user_set(data_t *all_data)
 
 static void group_set(data_t *all_data)
 {
-    return;
+    char *group_line = NULL;
+    char **group_line_separated;
+
+    find_info("/etc/group", all_data->who_group, 0, &group_line);
+    if (group_line == NULL){
+        write(2, "my_sudo group doesn't exist.\n", 29);
+        free_use(all_data);
+        exit(84);
+    }
+    group_line_separated = split(group_line, ':');
+    all_data->new_user_passwd.guid = my_getnbr(group_line_separated[2]);
+    free_ch_split(group_line_separated);
+    free(group_line);
 }
 
 void auth(data_t *all_data)
@@ -39,8 +51,8 @@ void auth(data_t *all_data)
         exit(84);
     }
     user_set(all_data);
-    //if (all_data->who_group != NULL)
-        //group_set(all_data);
+    if (all_data->who_group != NULL)
+        group_set(all_data);
     if (setgid(all_data->new_user_passwd.guid) == -1)
         exit(84);
     if (setuid(all_data->new_user_passwd.uid) == -1)
