@@ -32,7 +32,9 @@ static void group_set(data_t *all_data)
 void auth(data_t *all_data)
 {
     if (have_perm(all_data) != 1){
-        my_putstr("ta pas la perm connarddd");
+        write(2, all_data->user_passwd.name, my_strlen(all_data->user_passwd.name));
+        write(2, " is not in the my_sudoers file.\n", 32);
+        free_use(all_data);
         exit(84);
     }
     user_set(all_data);

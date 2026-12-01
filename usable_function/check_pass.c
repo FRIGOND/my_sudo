@@ -19,6 +19,15 @@ static int check_password(char *password_send, data_t *all_data)
         return 0;
 }
 
+static void checker_bad_pass_attemp(int i)
+{
+    if (i == 2){
+        write(2, "my_sudo: maximum 3 incorrect authentication attempts.\n", 55);
+    } else {
+        my_putstr("Sorry, try again.\n");
+    }
+}
+
 void ask_pass(data_t *all_data)
 {
     char buffer[1024];
@@ -36,8 +45,9 @@ void ask_pass(data_t *all_data)
         buffer[len - 1] = '\0';
         if (check_password(buffer, all_data) == 1)
             return;
-        else
-            my_putstr("Sorry, try again.\n");
+        else {
+            checker_bad_pass_attemp(i);
+        }
     }
     free_use(all_data);
     exit(84);

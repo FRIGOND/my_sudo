@@ -35,7 +35,7 @@ int main(int argc, char **argv)
 
     all_data.new_user_passwd.name = "root";
     if ((argc == 1) || (set_info(argv, argc, &all_data) == 84)){
-        write(2, "Bad syntax, use -h for know how work the command.\n", 50);
+        write(2, "usage: ./my_sudo -h\n", 20);
         return 84;
     }
     set_line_perm(&all_data);

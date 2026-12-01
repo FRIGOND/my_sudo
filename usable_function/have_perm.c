@@ -12,14 +12,12 @@ int checker(char *line, data_t *all_data)
     char **line_parsed = split(line, ' ');
 
     if (line_parsed[0][0] == '%'){
-        line_parsed[0]++;
         for (int i = 0; all_data->user_passwd.list_group[i] != NULL; i++){
-            if (my_strcmp(line_parsed[0], all_data->user_passwd.list_group[i]) == 0){
+            if (my_strcmp((line_parsed[0] + 1), all_data->user_passwd.list_group[i]) == 0){
                 free_ch_split(line_parsed);
                 return 1;
             }
         }
-        line_parsed[0]--;
     } else {
         if (my_strcmp(line_parsed[0], all_data->user_passwd.name) == 0){
             free_ch_split(line_parsed);
