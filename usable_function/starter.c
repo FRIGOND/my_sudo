@@ -76,10 +76,13 @@ static void set_default_group(data_t *all_data)
     char *gid_str = my_nbr_to_str(all_data->user_passwd.guid);
 
     all_data->user_passwd.list_group = malloc(sizeof(char *) * 2);
+    all_data->user_passwd.list_gid = malloc(sizeof(char *) * 2);
     all_data->user_passwd.list_group[1] = NULL;
+    all_data->user_passwd.list_gid[1] = NULL;
     find_info("/etc/group", gid_str, 2, &line);
     line_separated = split(line, ':');
     all_data->user_passwd.list_group[0] = my_strdup(line_separated[0]);
+    all_data->user_passwd.list_gid[0] = my_strdup(gid_str);
     free_ch_split(line_separated);
     free(gid_str);
     free(line);
@@ -96,7 +99,7 @@ int set_info(char **argv, int argc, data_t *all_data)
     set_info_user(all_data);
     set_default_group(all_data);
     find_group("/etc/group", all_data->user_passwd.name,
-        3, &all_data->user_passwd.list_group);
+        3, &all_data->user_passwd);
     return 0;
 }
 

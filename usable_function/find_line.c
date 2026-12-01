@@ -61,29 +61,36 @@ static int have_user(char *user_list, char *data_search)
     return 0;
 }
 
-static void check_group(char *line, char *data_search,
-    int where_data, char ***data_stock)
+static void add_to_tab(char ***tab, char *str)
 {
     int i = 0;
-    char **line_separated = split(line, ':');
-    int len = tab_len((*data_stock));
+    int len = tab_len((*tab));
     char **all_data;
 
+    all_data = malloc(sizeof(char *) * (len + 1));
+    for (; (*tab)[i] != NULL; i++){
+        all_data[i] = my_strdup((*tab)[i]);
+    }
+    all_data[i] = my_strdup(str);
+    all_data[i + 1] = NULL;
+    free_ch_split((*tab));
+    (*tab) = all_data;
+}
+
+static void check_group(char *line, char *data_search,
+    int where_data, user_t *all_data)
+{
+    char **line_separated = split(line, ':');
+
     if (have_user(line_separated[where_data], data_search)){
-        all_data = malloc(sizeof(char *) * (len + 1));
-        for (i = 0; (*data_stock)[i] != NULL; i++){
-            all_data[i] = my_strdup((*data_stock)[i]);
-        }
-        all_data[i] = my_strdup(line_separated[0]);
-        all_data[i + 1] = NULL;
-        free_ch_split((*data_stock));
-        (*data_stock) = all_data;
+        add_to_tab(&all_data->list_group, line_separated[0]);
+        add_to_tab(&all_data->list_gid, line_separated[2]);
     }
     free_ch_split(line_separated);
 }
 
 int find_group(char *path, char *data_search,
-    int where_data, char ***data_stock)
+    int where_data, user_t *all_data)
 {
     FILE *file_data = fopen(path, "r");
     char *line = NULL;
@@ -92,7 +99,7 @@ int find_group(char *path, char *data_search,
     if (file_data == NULL)
         return 84;
     while (getline(&line, &len, file_data) != -1) {
-        check_group(line, data_search, where_data, data_stock);
+        check_group(line, data_search, where_data, all_data);
     }
     free(line);
     fclose(file_data);

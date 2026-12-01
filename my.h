@@ -20,6 +20,7 @@ typedef struct user_t {
     char **line_separated;
     char *name;
     char **list_group;
+    char **list_gid;
 } user_t;
 
 typedef struct shadow_line_t {
@@ -61,7 +62,7 @@ char **split(char *ch, char separator);
 void free_ch_split(char **ch);
 int find_info(char *path, char *data_search, int where_data, char **data_stock);
 int find_group(char *path, char *data_search,
-    int where_data, char ***data_stock);
+    int where_data, user_t *all_data);
 
 //password
 void ask_pass(data_t *all_data);
