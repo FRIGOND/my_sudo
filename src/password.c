@@ -13,7 +13,8 @@ static void hide_write(data_t *all_data, int hide)
         tcsetattr(STDIN_FILENO, TCSANOW, &all_data->terminal.new_no_echo);
     else {
         tcsetattr(STDIN_FILENO, TCSANOW, &all_data->terminal.old);
-        my_putchar('\n');
+        if (isatty(0) == 1)
+            my_putchar('\n');
     }
 }
 
