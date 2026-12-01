@@ -9,15 +9,12 @@
 
 static void hide_write(data_t *all_data, int hide)
 {
-    if (all_data->terminal.old.c_cflag == NULL){
-        tcgetattr(STDIN_FILENO, &all_data->terminal.old);
-        all_data->terminal.new_no_echo = all_data->terminal.old;
-        all_data->terminal.new_no_echo.c_lflag = all_data->terminal.new_no_echo.c_lflag & ~ECHO;
-    }
     if (hide == 1)
         tcsetattr(STDIN_FILENO, TCSANOW, &all_data->terminal.new_no_echo);
-    else
+    else {
         tcsetattr(STDIN_FILENO, TCSANOW, &all_data->terminal.old);
+        my_putchar('\n');
+    }
 }
 
 void load_shadow(data_t *all_data)
@@ -60,7 +57,14 @@ static void print_ask_pass(data_t *all_data)
     my_putstr(": ");
 }
 
-void ask_password(data_t *all_data)
+static void init_terminal(data_t *all_data)
+{
+    tcgetattr(STDIN_FILENO, &all_data->terminal.old);
+    all_data->terminal.new_no_echo = all_data->terminal.old;
+    all_data->terminal.new_no_echo.c_lflag &= ~ECHO;
+}
+
+static int loop_pass(data_t *all_data)
 {
     char buffer[1024];
     int len;
@@ -76,11 +80,19 @@ void ask_password(data_t *all_data)
         }
         buffer[len - 1] = '\0';
         if (check_password(buffer, all_data) == 1)
-            return;
+            return 1;
         else {
             print_bad_attempt(i);
         }
     }
-    free_data(all_data);
-    exit(84);
+    return 0;
+}
+
+void ask_password(data_t *all_data)
+{
+    init_terminal(all_data);
+    if (loop_pass(all_data) == 0){
+        free_data(all_data);
+        exit(84);
+    }
 }
