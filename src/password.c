@@ -7,6 +7,19 @@
 
 #include "../my.h"
 
+static void hide_write(data_t *all_data, int hide)
+{
+    if (all_data->terminal.old.c_cflag == NULL){
+        tcgetattr(STDIN_FILENO, &all_data->terminal.old);
+        all_data->terminal.new_no_echo = all_data->terminal.old;
+        all_data->terminal.new_no_echo.c_lflag = all_data->terminal.new_no_echo.c_lflag & ~ECHO;
+    }
+    if (hide == 1)
+        tcsetattr(STDIN_FILENO, TCSANOW, &all_data->terminal.new_no_echo);
+    else
+        tcsetattr(STDIN_FILENO, TCSANOW, &all_data->terminal.old);
+}
+
 void load_shadow(data_t *all_data)
 {
     find_line("/etc/shadow", all_data->caller.name, 0,
@@ -54,7 +67,9 @@ void ask_password(data_t *all_data)
 
     for (int i = 0; i < 3; i++){
         print_ask_pass(all_data);
+        hide_write(all_data, 1);
         len = read(0, buffer, 1024);
+        hide_write(all_data, 0);
         if (len <= 0){
             print_bad_attempt(i);
             continue;

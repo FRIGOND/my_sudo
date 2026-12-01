@@ -11,6 +11,7 @@
     #include <unistd.h>
     #include <stdio.h>
     #include <stdlib.h>
+    #include <termios.h>
 
 typedef struct user_t {
     uid_t uid;
@@ -28,12 +29,18 @@ typedef struct shadow_line_t {
     char **line_separated;
 } shadow_line_t;
 
+typedef struct terminal_t {
+    struct termios old;
+    struct termios new_no_echo;
+} terminal_t;
+
 typedef struct data_t {
     char *group_opt;
     char **command;
     user_t caller;
     user_t target;
     shadow_line_t shadow;
+    terminal_t terminal;
 } data_t;
 
 
