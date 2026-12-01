@@ -2,20 +2,20 @@
 ** EPITECH PROJECT, 2026
 ** My_sudo
 ** File description:
-** parsing
+** split
 */
 
-#include "../my.h"
+#include "../../my.h"
 
 static int cmt_separator(char *ch, char separator)
 {
-    int compteur = 0;
+    int count = 0;
 
     for (int i = 0; ch[i] != '\0'; i++){
         if ((ch[i] == separator) || (ch[i] == '\t'))
-            compteur++;
+            count++;
     }
-    return compteur;
+    return count;
 }
 
 static void final_ch_alloc(char **alloc, char *ch, char separator)
@@ -58,7 +58,7 @@ char **split(char *ch, char separator)
     return final_ch;
 }
 
-void free_ch_split(char **ch)
+void free_tab(char **ch)
 {
     for (int i = 0; ch[i] != NULL; i++){
         free(ch[i]);

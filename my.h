@@ -14,13 +14,13 @@
 
 typedef struct user_t {
     uid_t uid;
-    gid_t guid;
+    gid_t gid;
     char *uid_str;
-    char *line;
-    char **line_separated;
+    char *passwd_line;
+    char **passwd_line_separate;
     char *name;
-    char **list_group;
-    char **list_gid;
+    char **group_names;
+    char **group_ids;
 } user_t;
 
 typedef struct shadow_line_t {
@@ -29,11 +29,10 @@ typedef struct shadow_line_t {
 } shadow_line_t;
 
 typedef struct data_t {
-    char *who_name;
-    char *who_group;
+    char *group_opt;
     char **command;
-    user_t user_passwd;
-    user_t new_user_passwd;
+    user_t caller;
+    user_t target;
     shadow_line_t shadow;
 } data_t;
 
@@ -50,30 +49,34 @@ int my_getnbr(char *nb_str);
 int tab_len(char **tab);
 char *my_strdup(char const *src);
 
-//free
-void free_use(data_t *all_data);
-
-//starter
-int set_info(char **argv, int argc, data_t *all_data);
-void set_line_perm(data_t *all_data);
-
-//recup_data
+//split
 char **split(char *ch, char separator);
-void free_ch_split(char **ch);
-int find_info(char *path, char *data_search, int where_data, char **data_stock);
-int find_group(char *path, char *data_search,
-    int where_data, user_t *all_data);
+void free_tab(char **ch);
+
+//file
+int find_line(char *path, char *value, int field, char **data_stock);
+int find_user_groups(char *path, char *value, int field, user_t *user);
+
+//free
+void free_data(data_t *all_data);
+
+//args
+int parse_args(char **argv, int argc, data_t *all_data);
+
+//caller
+void load_caller(data_t *all_data);
 
 //password
-void ask_pass(data_t *all_data);
+void load_shadow(data_t *all_data);
+void ask_password(data_t *all_data);
 
-//check_perm user
-int have_perm(data_t *all_data);
+//sudoers
+int is_in_sudoers(data_t *all_data);
 
-//auth
+//target
 void auth(data_t *all_data);
 
-//execute
-void execute(data_t *all_data);
+//run
+void run_command(data_t *all_data);
 
 #endif

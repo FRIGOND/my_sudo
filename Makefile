@@ -8,16 +8,18 @@
 NAME = my_sudo
 
 SRC = main.c	\
-	  usable_function/starter.c		\
-	  usable_function/parsing.c		\
-	  usable_function/find_line.c	\
-	  usable_function/check_pass.c	\
-	  usable_function/auth.c	\
-	  usable_function/execute.c	\
-	  usable_function/have_perm.c	\
-	  usable_function/basic/str.c	\
-	  usable_function/basic/str2.c	\
-	  usable_function/basic/display.c
+	  src/args.c	\
+	  src/caller.c	\
+	  src/password.c	\
+	  src/sudoers.c	\
+	  src/target.c	\
+	  src/run.c	\
+	  src/free.c	\
+	  src/utils/file.c	\
+	  src/utils/split.c	\
+	  src/utils/str.c	\
+	  src/utils/str2.c	\
+	  src/utils/display.c
 
 OBJ = $(SRC:.c=.o)
 
