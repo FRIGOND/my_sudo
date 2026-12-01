@@ -39,7 +39,9 @@ int main(int argc, char **argv)
         return 84;
     }
     set_line_perm(&all_data);
-    ask_pass(&all_data);
+    if (all_data.user_passwd.uid != 0){
+        ask_pass(&all_data);
+    }
     auth(&all_data);
     execute(&all_data);
     free_use(&all_data);
